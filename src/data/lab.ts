@@ -136,6 +136,7 @@ export const research: ResearchTheme[] = [
       'Service improvement',
     ],
     publicationIds: [
+      'llm-generated-reviews-2026',
       'service-benchmarking-2025',
       'sustainable-cities-2025',
       'complaints-monitoring-2021',
@@ -529,6 +530,14 @@ export const alumni: Alumnus[] = [
 ];
 
 export const publications: Publication[] = [
+  {
+    id: 'llm-generated-reviews-2026',
+    title:
+      'Evaluating the Analytical Validity of LLM-Generated Customer Reviews',
+    authors: 'S. Chun, J. Kim',
+    venue: 'Data Technologies and Applications (forthcoming)',
+    year: 2026,
+  },
   {
     id: 'cross-domain-alignment-2026',
     title:
