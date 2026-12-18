@@ -51,6 +51,7 @@ export interface Alumnus {
 }
 
 export interface Publication {
+  journalGroup?: 'international' | 'korean';
   id: string;
   title: string;
   authors: string;
@@ -557,8 +558,8 @@ export const publications: Publication[] = [
     title:
       'Customer-centric service benchmarking using online reviews: A case study of Bangkok hotels',
     authors: 'J. Kim, C. Lim',
-    venue: 'Journal of Marketing Analytics',
-    year: 2025,
+    venue: 'Journal of Marketing Analytics, 14(4), 1443–1462',
+    year: 2026,
     scholar:
       'https://scholar.google.co.kr/citations?view_op=view_citation&hl=en&user=F52LTe8AAAAJ&citation_for_view=F52LTe8AAAAJ:kNdYIx-mwKoC',
     doi: 'https://doi.org/10.1057/s41270-025-00437-z',
@@ -639,6 +640,7 @@ export const publications: Publication[] = [
   },
   {
     id: 'metaverse-community-2022',
+    journalGroup: 'korean',
     title: '연구기관 내 커뮤니티 활성화를 위한 메타버스 플랫폼 활용사례 분석',
     authors: '이선희, 김주람, 김지영, 유수현, 양혜영',
     venue: '한국콘텐츠학회논문지, 22(11), 138–157',
