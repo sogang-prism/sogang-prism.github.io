@@ -18,6 +18,9 @@ const links = [
   <p class="publication-year">{paper.year}</p>
   <div class="publication-body">
     <h3>{paper.title}</h3>
+    {paper.titleKorean && (
+      <p class="publication-korean" lang="ko">({paper.titleKorean})</p>
+    )}
     <p class="publication-authors">{paper.authors}</p>
     <p class="publication-venue">{paper.venue}</p>
     {
@@ -37,3 +40,13 @@ const links = [
     }
   </div>
 </article>
+
+<style>
+  .publication-korean {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: #657487;
+    word-break: keep-all;
+  }
+</style>
