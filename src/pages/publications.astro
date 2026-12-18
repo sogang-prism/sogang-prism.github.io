@@ -6,7 +6,7 @@ import EmptyState from '../components/EmptyState.astro';
 import { lab, publications } from '../data/lab';
 const groups = [
   { id: 'international', title: 'International Journals' },
-  { id: 'korean', title: 'Korean Journals' },
+  { id: 'korean', title: 'Domestic Journals' },
 ].map((group) => {
   const papers = publications.filter(
     (paper) => (paper.journalGroup ?? 'international') === group.id,
