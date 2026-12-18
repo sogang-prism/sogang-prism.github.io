@@ -533,18 +533,24 @@ export const publications: Publication[] = [
   {
     id: 'llm-generated-reviews-2026',
     title:
-      'Evaluating the Analytical Validity of LLM-Generated Customer Reviews',
+      'Evaluating the analytical validity of LLM-generated customer reviews',
     authors: 'S. Chun, J. Kim',
-    venue: 'Data Technologies and Applications (forthcoming)',
+    venue: 'Data Technologies and Applications, 1–16',
     year: 2026,
+    scholar:
+      'https://scholar.google.com/scholar?q=%22Evaluating+the+analytical+validity+of+LLM-generated+customer+reviews%22',
+    doi: 'https://doi.org/10.1108/DTA-09-2026-1144',
   },
   {
     id: 'cross-domain-alignment-2026',
     title:
       'Leveraging cross-domain knowledge alignment for AI transformation: A contrastive learning approach using problem-solution pairs from patents',
     authors: 'J. Choi, J. Kim, C. Lee',
-    venue: 'Applied Soft Computing, 115746',
+    venue: 'Applied Soft Computing, 202, 115746',
     year: 2026,
+    scholar:
+      'https://scholar.google.co.kr/citations?view_op=view_citation&hl=en&user=F52LTe8AAAAJ&citation_for_view=F52LTe8AAAAJ:KlAtU1dfN6UC',
+    doi: 'https://doi.org/10.1016/j.asoc.2026.115746',
   },
   {
     id: 'service-benchmarking-2025',
