@@ -4,9 +4,16 @@ import PageHeading from '../components/PageHeading.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { lab, publications } from '../data/lab';
-const years = [...new Set(publications.map((paper) => paper.year))].sort(
-  (a, b) => b - a,
-);
+const groups = [
+  { id: 'international', title: 'International Journals' },
+  { id: 'korean', title: 'Korean Journals' },
+].map((group) => {
+  const papers = publications.filter(
+    (paper) => (paper.journalGroup ?? 'international') === group.id,
+  );
+  const years = [...new Set(papers.map((paper) => paper.year))].sort((a, b) => b - a);
+  return { ...group, papers, years };
+}).filter((group) => group.papers.length);
 ---
 
 <Layout title="Publications" active="publications">
@@ -17,19 +24,20 @@ const years = [...new Set(publications.map((paper) => paper.year))].sort(
   </PageHeading>
   <div class="page-content publications-content">
     {
-      years.length > 0 ? (
-        years.map((year) => (
-          <section class="year-section" aria-labelledby={`year-${year}`}>
-            <>
-              <h2 id={`year-${year}`}>{year}</h2>
-              <div class="publication-list">
-                {publications
-                  .filter((paper) => paper.year === year)
-                  .map((paper) => (
+      groups.length > 0 ? (
+        groups.map(({ id, title, papers, years }) => (
+          <section class="journal-group" aria-labelledby={id}>
+            <h2 id={id}>{title}</h2>
+            {years.map((year) => (
+              <section class="year-section" aria-labelledby={`${id}-${year}`}>
+                <h3 id={`${id}-${year}`}>{year}</h3>
+                <div class="publication-list">
+                  {papers.filter((paper) => paper.year === year).map((paper) => (
                     <PublicationItem paper={paper} />
                   ))}
-              </div>
-            </>
+                </div>
+              </section>
+            ))}
           </section>
         ))
       ) : lab.draft ? (
@@ -72,6 +80,13 @@ const years = [...new Set(publications.map((paper) => paper.year))].sort(
     margin: 24px 0 0;
     padding: 0;
   }
+  .journal-group + .journal-group {
+    margin-top: 44px;
+  }
+  .journal-group > h2 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
   .year-section {
     grid-template-columns: 72px minmax(0, 1fr);
     gap: 24px;
@@ -80,7 +95,8 @@ const years = [...new Set(publications.map((paper) => paper.year))].sort(
   .year-section:first-of-type {
     padding-top: 0;
   }
-  .year-section > h2 {
+  .year-section > h3 {
+    color: var(--blue);
     font-size: 1.25rem;
     line-height: 1.45;
   }
