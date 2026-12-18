@@ -52,6 +52,7 @@ export interface Alumnus {
 
 export interface Publication {
   journalGroup?: 'international' | 'korean';
+  titleKorean?: string;
   id: string;
   title: string;
   authors: string;
@@ -565,6 +566,28 @@ export const publications: Publication[] = [
     doi: 'https://doi.org/10.1057/s41270-025-00437-z',
   },
   {
+    id: 'generative-ai-adoption-2026',
+    journalGroup: 'korean',
+    title: 'Structural Relationship Analysis of Barriers to Generative AI Adoption: A Case of the Telecommunications Industry',
+    titleKorean: '생성형 인공지능 도입 장애요인의 구조적 관계 분석: 통신 산업 사례를 중심으로',
+    authors: 'B. Sung, J. Kim',
+    venue: 'Journal of Korean Society of Industrial and Systems Engineering, 49(1), 69–81',
+    year: 2026,
+    doi: 'https://doi.org/10.11627/jksie.2026.49.1.069',
+    scholar: 'https://scholar.google.com/scholar?q=%22Structural+Relationship+Analysis+of+Barriers+to+Generative+AI+Adoption:+A+Case+of+the+Telecommunications+Industry%22',
+  },
+  {
+    id: 'proposal-similarity-2026',
+    journalGroup: 'korean',
+    title: 'Development and Application of a Natural Language Processing-Based Framework for Research Proposal Similarity Analysis',
+    titleKorean: '자연어처리 기반 연구 제안서 유사도 분석 프레임워크 개발 및 적용',
+    authors: 'J. Baek, J. Kim',
+    venue: 'Journal of Korea Academia-Industrial cooperation Society, 27(2), 150–158',
+    year: 2026,
+    doi: 'https://doi.org/10.5762/KAIS.2026.27.2.150',
+    scholar: 'https://scholar.google.com/scholar?q=%22Development+and+Application+of+a+Natural+Language+Processing-Based+Framework+for+Research+Proposal+Similarity+Analysis%22',
+  },
+  {
     id: 'sustainable-cities-2025',
     title:
       'Exploring the concept and operations of sustainable cities: A text mining approach',
@@ -641,9 +664,11 @@ export const publications: Publication[] = [
   {
     id: 'metaverse-community-2022',
     journalGroup: 'korean',
-    title: '연구기관 내 커뮤니티 활성화를 위한 메타버스 플랫폼 활용사례 분석',
-    authors: '이선희, 김주람, 김지영, 유수현, 양혜영',
-    venue: '한국콘텐츠학회논문지, 22(11), 138–157',
+    title: 'A Case Study of Metaverse Platform Use to Revitalize an Expert Community',
+    titleKorean: '연구기관 내 커뮤니티 활성화를 위한 메타버스 플랫폼 활용사례 분석',
+    authors: 'S. Lee, J. Kim, J.-Y. Kim, S. Yoo, H. Yang',
+    venue: 'The Journal of the Korea Contents Association, 22(11), 138–157',
+    doi: 'https://doi.org/10.5392/JKCA.2022.22.11.138',
     year: 2022,
     scholar:
       'https://scholar.google.co.kr/citations?view_op=view_citation&hl=en&user=F52LTe8AAAAJ&citation_for_view=F52LTe8AAAAJ:5nxA0vEk-isC',
