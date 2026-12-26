@@ -5,6 +5,7 @@ import { lab } from '../data/lab';
 import { sitePath } from '../lib/links';
 import Brand from '../components/Brand.astro';
 import Arrow from '../components/Arrow.astro';
+import PrismEasterEgg from '../components/PrismEasterEgg.astro';
 
 interface Props {
   title?: string;
@@ -164,5 +165,6 @@ const nav = [
         </div>
       </div>
     </footer>
+    {active === 'home' && <PrismEasterEgg />}
   </body>
 </html>

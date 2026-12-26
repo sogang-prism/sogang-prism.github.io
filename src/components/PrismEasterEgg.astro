@@ -1,0 +1,99 @@
+---
+const spectrum = ['#f87171', '#fb923c', '#fde047', '#4ade80', '#38bdf8', '#a78bfa'];
+---
+
+<dialog id="prism-secret" aria-labelledby="prism-secret-title">
+  <button class="secret-close" aria-label="Close" type="button" autofocus>×</button>
+  <div class="secret-label">PRISM LAB · A little discovery</div>
+  <svg class="secret-diagram" viewBox="0 0 480 232" role="img" aria-label="White light passes through a triangular prism and separates into a spectrum of colors.">
+    <defs>
+      <linearGradient id="prism-secret-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#c5d8ff" stop-opacity=".16" />
+        <stop offset="1" stop-color="#658bbd" stop-opacity=".035" />
+      </linearGradient>
+      <filter id="prism-secret-glow" x="-20%" y="-100%" width="140%" height="300%">
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+    </defs>
+    <path d="M240 30 L145 194 L335 194 Z" fill="url(#prism-secret-glass)" stroke="#a6b9d4" stroke-width="1.5" />
+    <path class="beam incoming glow" d="M20 120 H188" pathLength="1" stroke="#fff" stroke-width="8" />
+    <path class="beam incoming" d="M20 120 H188" pathLength="1" stroke="#fff" stroke-width="2.5" />
+    <path class="beam inside glow" d="M188 120 L296 128" pathLength="1" stroke="#e2ecff" stroke-width="7" />
+    <path class="beam inside" d="M188 120 L296 128" pathLength="1" stroke="#e2ecff" stroke-width="2" />
+    {spectrum.map((color, i) => (
+      <g>
+        <path class="beam outgoing glow" d={`M296 128 L460 ${142 + i * 14}`} pathLength="1" stroke={color} stroke-width="8" />
+        <path class="beam outgoing" d={`M296 128 L460 ${142 + i * 14}`} pathLength="1" stroke={color} stroke-width="2.5" />
+      </g>
+    ))}
+  </svg>
+  <div class="secret-message">
+    <h2 id="prism-secret-title">Complexity in. Clarity out.</h2>
+    <p>From Complex Data to Informed Decisions.</p>
+  </div>
+</dialog>
+
+<script>
+  const logo = document.querySelector<HTMLAnchorElement>('.site-header .brand-link');
+  const secret = document.querySelector<HTMLDialogElement>('#prism-secret');
+  if (logo && secret && typeof secret.showModal === 'function') {
+    let count = 0;
+    let lastClick = 0;
+    logo.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      // The home page already is the link destination. Keep it in place for repeated taps.
+      event.preventDefault();
+      const now = performance.now();
+      count = now - lastClick <= 1200 ? count + 1 : 1;
+      lastClick = now;
+      if (count === 5) {
+        count = 0;
+        secret.showModal();
+      } else if (count === 1) {
+        window.scrollTo({ top: 0 });
+      }
+    });
+    secret.querySelector('.secret-close')?.addEventListener('click', () => secret.close());
+    secret.addEventListener('click', (event) => {
+      if (event.target !== secret) return;
+      const rect = secret.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) secret.close();
+    });
+  }
+</script>
+
+<style>
+  #prism-secret {
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    border: 1px solid #31435f;
+    border-radius: 20px;
+    padding: clamp(22px, 5vw, 38px);
+    background: radial-gradient(ellipse at 50% 45%, #1b2d47 0%, #101b2e 65%);
+    color: #f8fafc;
+    text-align: center;
+    box-shadow: 0 24px 100px #050b1890;
+  }
+  #prism-secret::backdrop { background: #07101fc9; }
+  .secret-close {
+    position: absolute; right: 14px; top: 10px;
+    width: 36px; height: 36px; border: 0; border-radius: 50%;
+    background: transparent; color: #cfdbef; font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .secret-close:hover { background: #ffffff14; }
+  .secret-label { color: #a5bad8; font-size: .68rem; text-transform: uppercase; letter-spacing: .16em; padding-inline: 15px; }
+  .secret-diagram { display: block; width: 100%; margin-block: 12px 4px; overflow: visible; }
+  .beam { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .glow { filter: url(#prism-secret-glow); opacity: .35; }
+  #prism-secret[open] .incoming { animation: reveal-beam .6s ease-out both; }
+  #prism-secret[open] .inside { animation: reveal-beam .45s .55s ease-out both; }
+  #prism-secret[open] .outgoing { animation: reveal-beam .85s .95s ease-out both; }
+  #prism-secret[open] .secret-message { animation: reveal-message .65s 1.35s ease-out both; }
+  .secret-message h2 { color: #f8fafc; font-size: clamp(1.35rem, 4.8vw, 2rem); }
+  .secret-message p { color: #b5c7df; font-size: .83rem; margin-top: .6rem; }
+  @keyframes reveal-beam { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes reveal-message { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    #prism-secret[open] .beam, #prism-secret[open] .secret-message { animation: none; }
+  }
+</style>
