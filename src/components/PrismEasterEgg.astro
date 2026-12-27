@@ -4,7 +4,6 @@ const spectrum = ['#f87171', '#fb923c', '#fde047', '#4ade80', '#38bdf8', '#a78bf
 
 <dialog id="prism-secret" aria-labelledby="prism-secret-title">
   <button class="secret-close" aria-label="Close" type="button" autofocus>×</button>
-  <div class="secret-label">PRISM LAB · A little discovery</div>
   <svg class="secret-diagram" viewBox="0 0 480 232" role="img" aria-label="White light passes through a triangular prism and separates into a spectrum of colors.">
     <defs>
       <linearGradient id="prism-secret-glass" x1="0" y1="0" x2="1" y2="1">
@@ -28,8 +27,7 @@ const spectrum = ['#f87171', '#fb923c', '#fde047', '#4ade80', '#38bdf8', '#a78bf
     ))}
   </svg>
   <div class="secret-message">
-    <h2 id="prism-secret-title">Complexity in. Clarity out.</h2>
-    <p>From Complex Data to Informed Decisions.</p>
+    <h2 id="prism-secret-title">Look closer. Discover more.</h2>
   </div>
 </dialog>
 
@@ -81,7 +79,6 @@ const spectrum = ['#f87171', '#fb923c', '#fde047', '#4ade80', '#38bdf8', '#a78bf
     background: transparent; color: #cfdbef; font-size: 26px; line-height: 1; cursor: pointer;
   }
   .secret-close:hover { background: #ffffff14; }
-  .secret-label { color: #a5bad8; font-size: .68rem; text-transform: uppercase; letter-spacing: .16em; padding-inline: 15px; }
   .secret-diagram { display: block; width: 100%; margin-block: 12px 4px; overflow: visible; }
   .beam { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .glow { filter: url(#prism-secret-glow); opacity: .35; }
@@ -90,7 +87,6 @@ const spectrum = ['#f87171', '#fb923c', '#fde047', '#4ade80', '#38bdf8', '#a78bf
   #prism-secret[open] .outgoing { animation: reveal-beam .85s .95s ease-out both; }
   #prism-secret[open] .secret-message { animation: reveal-message .65s 1.35s ease-out both; }
   .secret-message h2 { color: #f8fafc; font-size: clamp(1.35rem, 4.8vw, 2rem); }
-  .secret-message p { color: #b5c7df; font-size: .83rem; margin-top: .6rem; }
   @keyframes reveal-beam { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes reveal-message { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) {
